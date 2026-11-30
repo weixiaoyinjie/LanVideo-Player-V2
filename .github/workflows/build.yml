@@ -36,6 +36,12 @@ jobs:
 
           echo "PROJECT_DIR=$(dirname "$ROOT")" >> "$GITHUB_ENV"
 
+      - name: Fix Java Handler conflict
+        run: |
+          FILE="$PROJECT_DIR/app/src/main/java/com/lanvideo/player/MainActivity.java"
+          sed -i 's/private final Handler ui=new Handler(/private final android.os.Handler ui=new android.os.Handler(/g' "$FILE"
+          grep 'android.os.Handler' "$FILE"
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
