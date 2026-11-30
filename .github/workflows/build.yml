@@ -1,4 +1,4 @@
-name: Build LAN Video V4 APK
+name: Build LAN Video V5 APK
 on:
   workflow_dispatch:
   push:
@@ -8,20 +8,20 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Extract V4 source only
+      - name: Extract V5 source only
         shell: bash
         run: |
-          ZIP=$(find . -type f -name 'LanVideo-Player-V4-OneUpload.zip' -print -quit)
+          ZIP=$(find . -type f -name 'LanVideo-Player-V5-OneUpload.zip' -print -quit)
           if [ -z "$ZIP" ]; then
-            echo "Upload LanVideo-Player-V4-OneUpload.zip first"
+            echo "Upload LanVideo-Player-V5-OneUpload.zip first"
             exit 1
           fi
-          mkdir -p source-v4
-          unzip -oq "$ZIP" -d source-v4
-          ROOT=$(find source-v4 -type f -name settings.gradle -print -quit)
+          mkdir -p source-v5
+          unzip -oq "$ZIP" -d source-v5
+          ROOT=$(find source-v5 -type f -name settings.gradle -print -quit)
           test -n "$ROOT"
           PROJECT_DIR=$(dirname "$ROOT")
-          grep -q 'versionCode 4;' "$PROJECT_DIR/app/build.gradle"
+          grep -q 'versionCode 5;' "$PROJECT_DIR/app/build.gradle"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v4
         with:
@@ -42,6 +42,6 @@ jobs:
           gradle :app:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: LAN-Video-V4-debug
+          name: LAN-Video-V5-debug
           path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
